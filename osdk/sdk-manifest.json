@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-432-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4323",
+  "ontologySha256": "84a7ef24a98685fc01f1716cb1319c1fb2147507a1c006b2a4585f612c51ee26",
+  "ontologyMetadataSha256": "c253ddf987cc39489b5ce5a3bda2506b629fa77a5baacb6fbc8b5378158b0c9d",
+  "sdkTreeSha256": "36d7fc4e5686bc733d90ee845181c2bd2473fa4cd8801fdc055784cfa3e12082",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0f73cffc8a1f18b93b8eae2e902622a24c42bfd885748aeb4592101e3efe6493"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "98edfb84a617d5be3123453eafea7e5bf66d8a5397934a24991ff612801e8f87"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "32a01420472849f31992bf906fb82b6faa193555df0347f5806e718a92af61a6"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "cfa309eefd5031c8195ab4fe89f8de3eb45450b1fc7cab1bc8d18a8df37b4066"
+    },
+    {
+      "path": "sdk/ontology/actions/commitRunDecision.ts",
+      "sha256": "57c002555027a74d4ada43a9b50d0dba8ecddb72fd3c8a4c54a748fcb4285dff"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchTransportRun.ts",
+      "sha256": "69bb56d8b0a14d68482645726b315d247a64047a2f6de0e3094fedf066ae53bf"
+    },
+    {
+      "path": "sdk/ontology/actions/holdTransportRun.ts",
+      "sha256": "4eb83376455169e1478a1ccdebc44f8023bf423a75bf691ff4f032f50c2cfd65"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeManifest.ts",
+      "sha256": "aa27c0e1ed6dcb02780561ffe5e670b17bc7b52ab652ef6ce017327139f77385"
+    },
+    {
+      "path": "sdk/ontology/actions/validateHazmatSubset.ts",
+      "sha256": "fb4aced5e79494f93b0a8e4a8fc77c805e5e9aa9fd7b1310358a768ba885c712"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "775ebab894d4ef9b0d5e85be745febbccb3e31954da57719a588851d2e6bbfc8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c4045456583ae47591fed6ff5edc4184456224034cb1efc55eafa5e72b819c53"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "416cca8c5fc5d10019309b05e0b93ba727d39f3f18b80070effb7dd1a48605c9"
+    },
+    {
+      "path": "sdk/ontology/objects/CargoManifest.ts",
+      "sha256": "8653deccf5b68afdaa010486bf72196c3e98d6a19f6ba2d97d50cef9785fd35f"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "c7cc730d066a2ca271ae5d9344b6973580fcbc6e523420ae612c28869e8fe389"
+    },
+    {
+      "path": "sdk/ontology/objects/HazmatClass.ts",
+      "sha256": "42353c76ac3e7087f1209ebdcc77efef95f9e33be3e4fc91fde08b28f0849aed"
+    },
+    {
+      "path": "sdk/ontology/objects/TransportRun.ts",
+      "sha256": "c8f4705b78e69897aaa5124aadc40bd6ab762b08fc9f14dc6677f1aadd5944db"
+    },
+    {
+      "path": "sdk/ontology/objects/Vehicle.ts",
+      "sha256": "6a0efd249e22f4c15ac5a6a540679fd613dc94ec3f3eeee66396525cdb370424"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
