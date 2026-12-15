@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4323
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitytransportdesk.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4323")
+  (:iri-base "https://itonami.cloud/ns/community-transport-desk#")
+
+  (class :community-transport-desk/CargoManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:community-transport-desk/DomainGovernedArtifact])
+    (:primary-key :community-transport-desk/manifestId)
+    (:required [:community-transport-desk/manifestId :community-transport-desk/totalWeightKg :community-transport-desk/hazmatClasses :community-transport-desk/status])
+    (:invariant "A CargoManifest's totalWeightKg must not exceed the linked Vehicle's maxPayloadKg; this is physics, not optimism.")
+    (:meaning "Hard physics constraint"))
+
+  (class :community-transport-desk/Vehicle
+    (:extends [:kotoba/Resource])
+    (:implements [:community-transport-desk/DomainGovernedArtifact])
+    (:primary-key :community-transport-desk/vehicleId)
+    (:required [:community-transport-desk/vehicleId :community-transport-desk/maxPayloadKg :community-transport-desk/approvedHazmatClasses :community-transport-desk/isActive :community-transport-desk/lastInspectedAt :community-transport-desk/runId])
+    (:invariant "Every HazmatClass linked to a CargoManifest must be a member of the linked Vehicle's approvedHazmatClasses set; no unauthorized hazmat class")
+    (:meaning "Authorization constraint"))
+
+  (class :community-transport-desk/TransportRun
+    (:extends [:kotoba/Resource])
+    (:implements [:community-transport-desk/DomainGovernedArtifact])
+    (:primary-key :community-transport-desk/runId)
+    (:required [:community-transport-desk/runId :community-transport-desk/dispatchedAt :community-transport-desk/outcome :community-transport-desk/governorDecision :community-transport-desk/humanApprovalRequired :community-transport-desk/manifestId])
+    (:invariant "Transport runs follow the langgraph StateGraph sequence: intake → advise → govern → decide → commit/hold, with human-approval interrupt befo")
+    (:meaning "Decision workflow"))
+
+  (class :community-transport-desk/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-transport-desk/DomainGovernedArtifact])
+    (:primary-key :community-transport-desk/entryId)
+    (:required [:community-transport-desk/entryId :community-transport-desk/actionType :community-transport-desk/actorId :community-transport-desk/recordedAt :community-transport-desk/isImmutable :community-transport-desk/runId])
+    (:invariant "AuditLedgerEntry records are append-only and immutable once sealed; no entry may be modified or deleted after recording.")
+    (:meaning "Accountability record"))
+
+  (class :community-transport-desk/HazmatClass
+    (:extends [:kotoba/Resource])
+    (:implements [:community-transport-desk/DomainGovernedArtifact])
+    (:primary-key :community-transport-desk/hazmatCode)
+    (:required [:community-transport-desk/hazmatCode :community-transport-desk/hazmatLabel :community-transport-desk/riskLevel :community-transport-desk/isApprovedGlobally :community-transport-desk/manifestId])
+    (:invariant "ISCO-08 code 4323 (Transport Clerks) is a Wave 0 pure-cognitive occupation per ADR-2607121000 with no robotics gate, eligible for actor impl")
+    (:meaning "Occupation governance"))
+
+  (class :community-transport-desk/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:community-transport-desk/DomainGovernedArtifact])
+    (:primary-key :community-transport-desk/policyId)
+    (:required [:community-transport-desk/policyId :community-transport-desk/maxWeightTolerancePercent :community-transport-desk/requireHumanApproval :community-transport-desk/policyVersion :community-transport-desk/effectiveFrom :community-transport-desk/runId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A configuration record defining the rules the TransportClerksGovernor applies during the decide phase."))
+
+  (relation :community-transport-desk/manifestAssignedToRun
+    (:from :community-transport-desk/CargoManifest)
+    (:to :community-transport-desk/TransportRun)
+    (:foreign-key :community-transport-desk/manifestId))
+
+  (relation :community-transport-desk/runUsesVehicle
+    (:from :community-transport-desk/TransportRun)
+    (:to :community-transport-desk/Vehicle)
+    (:foreign-key :community-transport-desk/runId))
+
+  (relation :community-transport-desk/runRecordedInLedger
+    (:from :community-transport-desk/TransportRun)
+    (:to :community-transport-desk/AuditLedgerEntry)
+    (:foreign-key :community-transport-desk/runId))
+
+  (relation :community-transport-desk/manifestContainsHazmat
+    (:from :community-transport-desk/CargoManifest)
+    (:to :community-transport-desk/HazmatClass)
+    (:foreign-key :community-transport-desk/manifestId))
+
+  (relation :community-transport-desk/runGovernedByPolicy
+    (:from :community-transport-desk/TransportRun)
+    (:to :community-transport-desk/GovernorPolicy)
+    (:foreign-key :community-transport-desk/runId))
+
+  (action :community-transport-desk/propose-manifest
+    (:target :community-transport-desk/CargoManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new cargo manifest in draft status and initiates the intake phase of the advisor-governor pipeline."))
+
+  (action :community-transport-desk/validate-hazmat-subset
+    (:target :community-transport-desk/CargoManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks that every hazmat class on the manifest is a member of the assigned vehicle's approved-hazmat-classes set; rejects unauthorized classes."))
+
+  (action :community-transport-desk/dispatch-transport-run
+    (:target :community-transport-desk/TransportRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a transport run linking a validated manifest to a vehicle and triggers the advise-govern-decide pipeline."))
+
+  (action :community-transport-desk/commit-run-decision
+    (:target :community-transport-desk/TransportRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the governor's commit decision on a transport run, subject to payload-ceiling and hazmat-subset invariants."))
+
+  (action :community-transport-desk/append-audit-entry
+    (:target :community-transport-desk/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger capturing a governance action or state transition."))
+
+  (action :community-transport-desk/hold-transport-run
+    (:target :community-transport-desk/TransportRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Places a transport run on hold pending human-approval interrupt resolution."))
+
+)
