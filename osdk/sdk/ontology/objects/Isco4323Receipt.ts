@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CargoManifest } from './CargoManifest.js';
+import type { Isco4323SchemeEntry } from './Isco4323SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HazmatClass {
+export namespace Isco4323Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazmatCode'
-    | 'hazmatLabel'
-    | 'isApprovedGlobally'
-    | 'manifestId'
-    | 'riskLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly manifest: $SingleLinkAccessor<CargoManifest>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4323SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +70,39 @@ export namespace HazmatClass {
     /**
      *   property status: active
      *
-     *   display name: 'HazmatCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hazmatCode: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HazmatLabel'
+     *   display name: 'ReceiptId'
      */
-    readonly hazmatLabel: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsApprovedGlobally'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isApprovedGlobally: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'RootCid'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'SchemeEntryId'
      */
-    readonly riskLevel: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace HazmatClass {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HazmatClass, HazmatClass.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4323Receipt, Isco4323Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HazmatClass.Props = keyof HazmatClass.Props,
-  > = $Osdk.Instance<HazmatClass, OPTIONS, K>;
+    K extends keyof Isco4323Receipt.Props = keyof Isco4323Receipt.Props,
+  > = $Osdk.Instance<Isco4323Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HazmatClass.Props = keyof HazmatClass.Props,
+    K extends keyof Isco4323Receipt.Props = keyof Isco4323Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HazmatClass extends $ObjectTypeDefinition {
+export interface Isco4323Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HazmatClass';
-  primaryKeyApiName: 'hazmatCode';
+  apiName: 'Isco4323Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HazmatClass.ObjectSet;
-    props: HazmatClass.Props;
-    linksType: HazmatClass.Links;
-    strictProps: HazmatClass.StrictProps;
-    requiredProps: 'hazmatCode';
-    apiName: 'HazmatClass';
-    description: 'A reference entry for a hazardous-materials classification code used in manifest validation.';
-    displayName: 'Hazmat Class';
+    objectSet: Isco4323Receipt.ObjectSet;
+    props: Isco4323Receipt.Props;
+    linksType: Isco4323Receipt.Links;
+    strictProps: Isco4323Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4323Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4323.';
+    displayName: 'ISCO-4323 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface HazmatClass extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifest: $ObjectMetadata.Link<CargoManifest, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco4323SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'hazmatCode';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +205,39 @@ export interface HazmatClass extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazmatCode'
+       *   display name: 'OntologyVerificationState'
        */
-      hazmatCode: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HazmatLabel'
+       *   display name: 'ReceiptId'
        */
-      hazmatLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApprovedGlobally'
+       *   display name: 'RepositoryAnchorId'
        */
-      isApprovedGlobally: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'RootCid'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'SchemeEntryId'
        */
-      riskLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface HazmatClass extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HazmatClass';
+    rid: 'ri.Isco4323Receipt';
     status: 'ACTIVE';
-    titleProperty: 'hazmatCode';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HazmatClass = {
+export const Isco4323Receipt = {
   type: 'object',
-  apiName: 'HazmatClass',
+  apiName: 'Isco4323Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'hazmatCode',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HazmatClass',
+    rid: 'ri.Isco4323Receipt',
   },
-} satisfies HazmatClass & { internalDoNotUseMetadata: { rid: string } } as HazmatClass;
+} satisfies Isco4323Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4323Receipt;
